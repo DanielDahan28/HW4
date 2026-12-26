@@ -1,7 +1,11 @@
 package il.ac.tau.cs.software1.starfleet.model;
 
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -16,7 +20,14 @@ public class StarfleetManager {
 	 */
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear (Collection<Spaceship> fleet) {
 		// TODO (Question 4): implement
-		return null;
+		List<Spaceship> sort = new ArrayList<>(fleet);
+		sort.sort(new myComparator());
+		List<String> output = new ArrayList<>();
+		for(Spaceship ship : sort)
+		{
+			output.add(ship.toString());
+		}
+		return output;
 	}
 
 	/**
@@ -24,7 +35,16 @@ public class StarfleetManager {
 	 */
 	public static Map<String, Integer> getInstanceNumberPerClass(Collection<Spaceship> fleet) {
 		// TODO (Question 5): implement
-		return null;
+		Map<String,Integer> count = new HashMap<>();
+		for(Spaceship ship : fleet)
+		{
+			String type = ship.getClass().getSimpleName();
+			if(count.containsKey(type))
+				count.put(type, count.get(type) + 1);
+			else
+				count.put(type, 1);
+		}
+		return count;
 
 	}
 
@@ -34,7 +54,13 @@ public class StarfleetManager {
 	 */
 	public static int getTotalMaintenanceCost (Collection<Spaceship> fleet) {
 		// TODO (Question 6): implement
-		return 0;
+		int total = 0;
+		for(Spaceship ship : fleet)
+		{
+			total += ship.getAnnualMaintenanceCost();
+		}
+		
+		return total;
 
 	}
 
@@ -44,7 +70,19 @@ public class StarfleetManager {
 	 */
 	public static Set<String> getFleetWeaponNames(Collection<Spaceship> fleet) {
 		// TODO (Question 7): implement
-		return null;
+		Set<String> weapons = new HashSet<>();
+		for(Spaceship ship : fleet)
+		{
+			if(ship instanceof myBattleShip)
+			{
+				List<Weapon> shipWeapons = ((myBattleShip)ship).getWeapon();
+ 				for(Weapon weapon : shipWeapons)
+				{
+					weapons.add(weapon.getName());
+				}
+			}
+		}
+		return weapons;
 
 	}
 
@@ -85,7 +123,26 @@ public class StarfleetManager {
 	 */
 	public static Map<Officer, Spaceship> getHighestRankingOfficerPerShip(Collection<Spaceship> fleet) {
 		// TODO (Question 8): implement
-		return null;
+		Map<Officer, Spaceship> officers = new HashMap<>();
+		for (Spaceship ship : fleet)
+		{
+			Officer highestRanking = null;
+			for(CrewMember cm : ship.getCrewMembers())
+			{
+				if(cm instanceof Officer)
+				{
+					if(highestRanking == null)
+						highestRanking = (Officer)cm;
+					else if(highestRanking.getRank().compareTo(((Officer)cm).getRank()) < 0)
+						highestRanking = (Officer)cm;
+				}
+			}
+			if(highestRanking != null)
+			{
+				officers.put(highestRanking, ship);
+			}
+		}
+		return officers;
 
 	}
 
