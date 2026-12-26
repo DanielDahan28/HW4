@@ -17,7 +17,7 @@ public class TransportShip extends myBasicSpaceShip {
 		 Set<CrewMember> crewMembers, int cargoCapacity, int passengerCapacity) {
 		// TODO (Question 2): implement
 		super(name, commissionYear, maximalSpeed, crewMembers, BASIC_FIREPOWER, 
-			(BASIC_COST_TRANSPORT + PASSENGER_COST * cargoCapacity + CARGO_COST * passengerCapacity));
+			(BASIC_COST_TRANSPORT + CARGO_COST * cargoCapacity + PASSENGER_COST * passengerCapacity));
 		this.passengerCapacity = passengerCapacity;
 		this.cargoCapacity = cargoCapacity;
 	}
@@ -34,6 +34,13 @@ public class TransportShip extends myBasicSpaceShip {
 	public int getPassengerCapacity() {
 		// TODO (Question 2): implement
 		return passengerCapacity;
+	}
+
+	@Override
+	public String toString()
+	{
+		return super.toString() + "\n\tCargoCapacity=" + cargoCapacity
+		+ "\n\tPassengerCapacity=" + passengerCapacity;
 	}
 
 	// TODO (Question 3): ships also need toString, equals and hashCode.

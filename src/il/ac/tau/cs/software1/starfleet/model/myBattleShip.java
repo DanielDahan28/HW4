@@ -18,4 +18,10 @@ public class myBattleShip extends myBasicSpaceShip {
     {
         return weapons;
     }
+
+    @Override
+    public String toString()
+    {
+        return super.toString() + "\n\tWeaponArray=" + weapons.toString();
+    }
 }

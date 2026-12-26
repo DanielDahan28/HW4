@@ -55,5 +55,31 @@ public abstract class myBasicSpaceShip implements Spaceship{
 	public int getAnnualMaintenanceCost() {
 		// TODO (Question 2): implement
 		return maintenanceCost;
-	}
+    }
+
+    @Override
+    public String toString()
+    {
+        return this.getClass().getSimpleName() +"\n\tName=" + name 
+        + "\n\tCommissionYear=" + commissionYear + "\n\tMaximalSpeed=" 
+        + maximalSpeed + "\n\tFirePower=" + firePower + "\n\tCrewMembers=" 
+        + crewMembers.size() + "\n\tAnnualMaintenanceCost=" + this.getAnnualMaintenanceCost();
+    }
+
+    @Override
+    public boolean equals(Object ship)
+    {
+        if(ship instanceof myBasicSpaceShip)
+        {
+            return this.name.equals(((myBasicSpaceShip)ship).getName());
+        }
+        return false;
+    }
+
+    @Override
+    public int hashCode()
+    {
+        return this.name.hashCode();
+    }
+
 }
