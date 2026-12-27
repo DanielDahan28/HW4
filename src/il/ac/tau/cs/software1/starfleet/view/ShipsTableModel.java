@@ -59,7 +59,7 @@ public class ShipsTableModel extends AbstractTableModel {
 	@Override
 	public int getRowCount() {
 		// TODO (Question 12): implement
-		return 0;
+		return ships.size();
 	}
 
 	// Returns the value that the table shows in the given row and column. The columns are
@@ -67,6 +67,23 @@ public class ShipsTableModel extends AbstractTableModel {
 	@Override
 	public Object getValueAt(int row, int column) {
 		// TODO (Question 12): implement
+		switch(column)
+		{
+			case 0:
+				return ships.get(row).getName();
+			case 1:
+				return ships.get(row).getClass().getSimpleName();
+			case 2:
+				return ships.get(row).getCommissionYear();
+			case 3:
+				return ships.get(row).getMaximalSpeed();
+			case 4:
+				return ships.get(row).getFirePower();
+			case 5:
+				return ships.get(row).getCrewMembers().size();
+			case 6:
+				return ships.get(row).getAnnualMaintenanceCost();
+		}
 		return null;
 	}
 }
