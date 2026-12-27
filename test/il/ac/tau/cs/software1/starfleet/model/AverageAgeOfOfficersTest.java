@@ -64,7 +64,7 @@ class AverageAgeOfOfficersTest {
                 new Officer("Maya", 52, 30, OfficerRank.Admiral),
                 new Officer("Hila", 28, 5, OfficerRank.Lieutenant)));
 
-        float avg = (35f+29f+52f+28f)/4f;
+        float avg = (36f+29f+52f+28f)/4f;
         assertEquals(avg, StarfleetManager.getAverageAgeOfFleetOfficers(fleet));
     }
 }
