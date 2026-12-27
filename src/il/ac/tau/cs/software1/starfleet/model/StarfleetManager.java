@@ -4,6 +4,7 @@ package il.ac.tau.cs.software1.starfleet.model;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -154,7 +155,25 @@ public class StarfleetManager {
 	 */
 	public static List<Map.Entry<OfficerRank, Integer>> getOfficerRanksSortedByPopularity(Collection<Spaceship> fleet) {
 		// TODO (Question 9): implement
-		return null;
+		List<Map.Entry<OfficerRank, Integer>> ranks = new ArrayList<>();
+		Map<OfficerRank, Integer> ranksMap = new HashMap<>();
+		for (Spaceship ship : fleet)
+		{
+			for(CrewMember cm : ship.getCrewMembers())
+			{
+				if(cm instanceof Officer)
+				{
+					ranksMap.put(((Officer)cm).getRank(),
+					 ranksMap.getOrDefault(((Officer)cm).getRank(), 0) + 1);
+				}
+			}
+		}
+		for(Map.Entry<OfficerRank, Integer> entry : ranksMap.entrySet())
+		{
+			ranks.add(entry);
+		}
+		Collections.sort(ranks, new myComparatorRanks());
+		return ranks;
 	}
 
 }
